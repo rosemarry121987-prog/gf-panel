@@ -411,11 +411,24 @@ I hope you never forget how much you mean to me. I love you sooo muchhh, Mommy. 
 </div>
 
 <script>
+
 function show(id) {
     const element = document.getElementById(id);
-    element.style.display =
-    element.style.display === "block" ? "none" : "block";
+    const isOpening = element.style.display !== "block";
+
+    element.style.display = isOpening ? "block" : "none";
+
+    if (id === "bouquet" && isOpening) {
+        const song = document.getElementById("loveSong");
+
+        if (song) {
+            song.play().catch(() => {
+                console.log("Tap again to play the song.");
+            });
+        }
+    }
 }
+
 </script>
 
 </body>

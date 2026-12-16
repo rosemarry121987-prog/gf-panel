@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg,#ffc1dc,#e4c5ff);
+    color: #71334f;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+}
+
+h1 { color: #d94f91; }
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 22px;
+    margin: 20px 0;
+    box-shadow: 0 8px 25px #a45c8240;
+}
+
+button {
+    background: #ed75aa;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    width: 100%;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.content {
+    display: none;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.heart {
+    font-size: 45px;
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<style>
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:active {
+    transform: scale(1.02);
+}
+
+button {
+    cursor: pointer;
+    box-shadow: 0 4px 12px #ed75aa55;
+}
+</style>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = ["💗","💕","💖","💘","🌸"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 500);
+</script>
+</body>
+
+<div class="container">
+
+<div class="heart">💗🌷💗</div>
+<h1>Our Little World</h1>
+<p>Made with love, Jhayzell Anne.</p>
+
+<div class="card">
+<h2>💌 Love Letter</h2>
+<button onclick="show('letter')">Open My Letter</button>
+<div id="letter" class="content">
+<p>
+Dear Jhayzell Anne, ❤️<br><br>
+I just want you to know how special you are to me.
+Thank you for being part of my life.
+Every moment with you is something I treasure.
+I hope we continue making beautiful memories together.
+I love you so much! 💗<br><br>
+Forever grateful to have you.
+</p>
+</div>
+</div>
+
+<div class="card">
+<h2>📸 Our Memories</h2>
+<button onclick="show('memories')">Open Our Memories</button>
+<div id="memories" class="content">
+<p>Every picture tells a beautiful story. 💕</p>
+<p>Our favorite moments together:</p>
+<img src="memory1.webp" alt="Our first memory">
+<img src="memory2.webp" alt="Our second memory">
+<p>More memories to come! ❤️</p>
+</div>
+</div>
+
+<p>Made with ❤️ just for you.</p>
+
+</div>
+
+<script>
+function show(id) {
+    const element = document.getElementById(id);
+    element.style.display =
+    element.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
+

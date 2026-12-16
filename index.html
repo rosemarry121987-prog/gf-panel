@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jhayzell Anne 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffc1dc, #d8a5ff);
+    color: #71334f;
+}
+
+.login-box {
+    width: 88%;
+    max-width: 360px;
+    padding: 30px 22px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px #9d548955;
+}
+
+.heart {
+    font-size: 55px;
+}
+
+h2 {
+    color: #e75491;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 2px solid #ffc1dc;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #ec70a8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#message {
+    color: #e75491;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <div class="heart">💗</div>
+    <h2>Welcome, My Love!</h2>
+    <p>A special surprise is waiting for you.</p>
+
+    <input id="username" placeholder="Enter your name">
+    <input id="password" type="password"
+    placeholder="Enter secret password">
+
+    <button onclick="login()">Unlock My Gift 💕</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (
+        user.trim().toLowerCase() === "jhayzell anne" &&
+        pass.trim().toLowerCase() === "3rd monthsary"
+    ) {
+        document.getElementById("message").innerText =
+        "Login successful! 💗";
+
+        setTimeout(() => {
+            window.location.href = "home.html";
+        }, 1000);
+
+    } else {
+        document.getElementById("message").innerText =
+        "Oops! Wrong details, try again. 💔";
+    }
+}
+</script>
+
+</body>
+</html>
+
